@@ -1,0 +1,41 @@
+{
+    // Defines the command line actions which can be performed by pressing buttons
+    actions: {
+        // A command can be defined by an object
+        slimevr_yaw: {
+            command: "solarxr-cli",
+            args: ["reset", "yaw"]
+        },
+        // Or a string, this means it will be split into the above format by a library
+        debug_print: "sh -c 'date >> ~/hello.txt'",
+        echo: "echo a",
+    },
+    // Defines which button presses should perform which action
+    bindings: {
+        // Most of these strings can be found inside the OpenXR spec:
+        // https://registry.khronos.org/OpenXR/specs/1.1-khr/html/xrspec.html#semantic-paths-interaction-profiles
+        "/interaction_profiles/oculus/touch_controller": {
+            // A binding can be a string, in this case it will be triggered by a regular single press
+            echo: "/user/hand/right/input/trigger/value",
+            // It can also be an object, this allows you to specify whether it should be a long press or double press
+            slimevr_yaw: {
+                binding: "/user/hand/left/input/x/click",
+                double: true,
+            },
+            // It can also be an array, which contains either of the above options
+            debug_print: [
+                "/user/hand/left/input/thumbstick/click",
+                {
+                    // A long double press means you have to tap -> tap and hold
+                    binding: "/user/hand/left/input/trigger/value",
+                    double: true,
+                    long: true,
+                },
+                {
+                    binding: "/user/hand/left/input/y/click",
+                    long: true,
+                },
+            ],
+        }
+    }
+}
